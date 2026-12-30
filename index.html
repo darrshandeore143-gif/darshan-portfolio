@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Darshan Deore — Junior DevOps &amp; Cloud Support Engineer</title>
+<meta name="description" content="Darshan Deore is a junior DevOps and cloud support engineer in Pune, working with AWS, Linux, Docker, Kubernetes, CI/CD and Terraform."/>
+
+
+<style>
+:root{
+  --paper:#f1f3f1; --panel:#fbfcfb; --ink:#15211b; --muted:#4d5c53; --faint:#5f6f64;
+  --line:#ccd4cd; --line-strong:#15211b; --accent:#b83a08; --accent-soft:#f6e3d7;
+  --green:#166534; --rail:#15211b; --rail-ink:#eef3ee; --rail-muted:#a9bab0; --rail-line:#33463b;
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#0d1511;--panel:#121d17;--ink:#e9f0ea;--muted:#a7b8ac;--faint:#93a89a;--line:#2a3a30;--line-strong:#e9f0ea;--accent:#fb923c;--accent-soft:#3a2415;--green:#4ade80;--rail:#0a100d;--rail-ink:#eef3ee;--rail-muted:#9db3a5;--rail-line:#26362c}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+
+.layout{display:grid;grid-template-columns:372px minmax(0,1fr);max-width:1460px;margin:0 auto;min-height:100vh}
+
+/* ---------- left rail : the cover sheet ---------- */
+.rail{background:var(--rail);color:var(--rail-ink);padding:30px 34px 26px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column}
+.fileline{display:flex;justify-content:space-between;gap:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rail-muted);border-bottom:1px solid var(--rail-line);padding-bottom:16px}
+.fileline b{color:#fb923c;font-weight:600}
+.rail h1{font-size:clamp(42px,4.2vw,54px);line-height:.98;letter-spacing:-.025em;font-weight:800;margin:24px 0 12px}
+.rail h1 .surname{display:block;color:transparent;-webkit-text-stroke:1.5px var(--rail-ink)}
+.role{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 14px}
+.role em{font-style:normal;color:#fb923c}
+.intro{color:var(--rail-muted);font-size:15px;line-height:1.65;margin:0}
+.status{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--rail-line);border-bottom:1px solid var(--rail-line);font-size:13.5px;line-height:1.5}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#4ade80;margin-top:6px;box-shadow:0 0 0 0 rgba(74,222,128,.55);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+.facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.facts div{padding:10px 0;border-bottom:1px solid var(--rail-line)}
+.facts dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--rail-muted);margin-bottom:3px}
+.facts dd{margin:0;font-size:13.5px;font-weight:500;line-height:1.45}
+.rail-links{display:flex;flex-direction:column;margin-top:18px}
+.rail-links a,.rail-links button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;border:0;border-bottom:1px solid var(--rail-line);background:none;color:var(--rail-ink);text-decoration:none;font-weight:600;font-size:14.5px;text-align:left;width:100%}
+.rail-links a:first-child{border-top:1px solid var(--rail-line)}
+.rail-links .arr{color:#fb923c;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;transition:transform .18s ease}
+.rail-links a:hover .arr,.rail-links button:hover .arr{transform:translate(3px,-3px)}
+.rail-links small{display:block;font-weight:400;color:var(--rail-muted);font-size:13px;margin-top:1px}
+.index{margin-top:auto;padding-top:22px}
+.index p{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rail-muted);margin:0 0 8px}
+.index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.index a{display:flex;gap:10px;padding:6px 2px;text-decoration:none;font-size:13.5px;color:var(--rail-muted);font-weight:500}
+.index a span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#fb923c;padding-top:2px}
+.index a:hover,.index a.active{color:var(--rail-ink)}
+
+/* ---------- main sheet ---------- */
+main{padding:52px clamp(24px,4.5vw,68px) 30px;min-width:0}
+section{padding:14px 0 58px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--line-strong);padding-bottom:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-head .no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;color:var(--accent)}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.05;margin:0;font-weight:800}
+.sec-head .note{margin-left:auto;color:var(--muted);font-size:14px;max-width:340px;line-height:1.55}
+.filters{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 4px}
+.filters button{border:0;background:none;padding:6px 0;color:var(--muted);font-weight:600;font-size:14.5px;border-bottom:2px solid transparent}
+.filters button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+/* featured case */
+.case{border-bottom:1px solid var(--line);padding:30px 0 34px}
+.case-top{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.case-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.case-kind{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.case h3{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 20px;max-width:640px}
+.arch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:18px;margin:0 0 24px}
+.arch .node{border:1.5px solid var(--line-strong);padding:8px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:500;background:var(--paper)}
+.arch .node b{color:var(--accent);font-weight:600}
+.arch .to{color:var(--faint);font-weight:700}
+.arch figcaption{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.three h4{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.three p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.three p strong{color:var(--ink)}
+.case-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.stack{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted)}
+.stack b{color:var(--ink);font-weight:600}
+.textlink{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent);padding:4px 0}
+.textlink:hover{color:var(--accent)}
+
+/* project ledger rows */
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 210px 28px;gap:20px;align-items:start;padding:24px 10px;border-bottom:1px solid var(--line);text-decoration:none;margin:0 -10px}
+.row:hover{background:var(--panel)}
+.row .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--faint);padding-top:4px}
+.row h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.row h3 .kind{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.row p{margin:0;color:var(--muted);font-size:15px;line-height:1.6;max-width:560px}
+.row .stack{padding-top:4px;line-height:1.7}
+.row .go{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);font-size:18px;padding-top:2px;transition:transform .18s ease}
+.row:hover .go{transform:translate(3px,-3px)}
+
+/* toolkit table */
+.tool{display:grid;grid-template-columns:190px minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.tool h3{margin:0;font-size:16.5px;line-height:1.35}
+.tool h3 span{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;margin-top:5px}
+.at-work{color:var(--green)} .in-projects{color:var(--accent)}
+.tool .tools{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.tool p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+
+/* experience ledger */
+.job{display:grid;grid-template-columns:168px minmax(0,1fr);gap:26px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job .when{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--accent);font-weight:600;line-height:1.6;padding-top:4px}
+.job h3{margin:0;font-size:21px;letter-spacing:-.01em}
+.job .org{color:var(--muted);font-weight:600;font-size:14.5px;margin:3px 0 12px}
+.job ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px;line-height:1.65}
+.job li{padding-left:20px;position:relative;margin-bottom:5px}
+.job li:before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* working notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.note-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.note-item .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent);font-weight:600;padding-top:3px}
+.note-item h3{margin:0 0 6px;font-size:17px}
+.note-item p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+
+/* closing */
+.closing{border-top:2px solid var(--line-strong);padding:44px 0 20px}
+.closing .big{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.18;max-width:760px;margin:0 0 18px}
+.closing .big mark{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);color:inherit;padding:0 2px}
+.closing p{color:var(--muted);max-width:620px;line-height:1.7;margin:0 0 28px}
+.closing .actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-weight:700;text-decoration:none;border:1.5px solid var(--line-strong);min-height:50px}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.line:hover{border-color:var(--accent);color:var(--accent)}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:44px;padding:20px 0 26px;color:var(--faint);font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:var(--paper);padding:13px 20px;font-weight:600;font-size:14.5px;transition:transform .3s ease;z-index:9;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:1020px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:relative;height:auto;padding:32px 24px 28px}
+  .rail h1{margin-top:26px}
+  .index{margin-top:30px;padding-top:0}
+  .index ol{flex-direction:row;flex-wrap:wrap;gap:6px 22px}
+  main{padding:38px 24px 24px}
+}
+@media(max-width:720px){
+  .three{grid-template-columns:1fr;gap:18px}
+  .row{grid-template-columns:36px minmax(0,1fr) 24px;gap:14px}
+  .row .stack{grid-column:2;padding-top:0}
+  .tool{grid-template-columns:1fr;gap:8px;padding:18px 0}
+  .job{grid-template-columns:1fr;gap:8px}
+  .notes{grid-template-columns:1fr}
+  .sec-head .note{margin-left:0}
+  .facts div{grid-template-columns:96px 1fr}
+  section{padding-bottom:44px}
+}
+/* ---------- live / dynamic layer ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:20;transition:width .12s linear}
+.focusline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--rail-muted);margin:0 0 14px;min-height:20px}
+.focusline .prompt{color:#4ade80}
+.focusline .caret{display:inline-block;width:8px;height:15px;background:#fb923c;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.live-strip{border:1px solid var(--rail-line);padding:14px 16px;margin:18px 0 0;background:rgba(255,255,255,.03)}
+.live-strip .ls-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.live-strip .ls-label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rail-muted)}
+.live-strip .ls-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:7px;animation:pulse 2.4s infinite}
+.clock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:30px;font-weight:600;letter-spacing:.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.clock small{font-size:13px;color:#fb923c;font-weight:600}
+.live-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--rail-muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.live-meta b{color:var(--rail-ink);font-weight:500}
+.arch button.node{cursor:pointer;color:var(--ink);min-height:40px;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.arch button.node:hover{border-color:var(--accent)}
+.arch button.node.active{background:var(--ink);color:var(--paper)}
+.arch button.node.active b{color:#fb923c}
+.arch .to{transition:color .25s ease,transform .25s ease}
+.arch .to.active{color:var(--accent);transform:translateX(2px)}
+.filter-count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--faint);align-self:center;margin-left:auto}
+.tool-search{display:flex;align-items:center;gap:12px;padding:16px 0 4px;flex-wrap:wrap}
+.tool-search label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tool-search input{flex:1;min-width:200px;max-width:380px;font:inherit;font-size:16px;padding:10px 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:0}
+.tool-search input:focus{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.tool-none{display:none;padding:22px 0;color:var(--muted);border-bottom:1px solid var(--line);font-size:15px}
+.tool-none.show{display:block}
+.term{background:#0a100d;color:#d7e4da;border:1px solid var(--line-strong);margin-top:26px}
+.term-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #26362c;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#9db3a5}
+.term-head .tdot{width:11px;height:11px;border-radius:50%}
+.term-head .t-title{margin-left:8px;letter-spacing:.04em}
+.term-head .t-clock{margin-left:auto;color:#fb923c;font-variant-numeric:tabular-nums}
+.term-body{padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.75;min-height:230px;max-height:360px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+.term-body .cmd{color:#eef3ee}
+.term-body .ps{color:#4ade80}
+.term-body .hl{color:#fb923c}
+.term-body a{color:#fb923c}
+.term-form{display:flex;align-items:center;gap:10px;padding:0 18px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+.term-form .ps{color:#4ade80;flex:none}
+.term-form input{flex:1;min-width:0;background:none;border:0;color:#eef3ee;font:inherit;font-size:16px;padding:8px 0;caret-color:#fb923c}
+.term-form input:focus{outline:none}
+.term-form:focus-within{box-shadow:inset 0 0 0 2px #fb923c}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chips button{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;min-height:40px}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.focusline .caret,.live-strip .ls-label i{animation:none}.progress{transition:none}}
+
+/* ---------- wow layer: theme, network, stats, palette ---------- */
+html[data-theme="dark"]{--paper:#0d1511;--panel:#121d17;--ink:#e9f0ea;--muted:#a7b8ac;--faint:#93a89a;--line:#2a3a30;--line-strong:#e9f0ea;--accent:#fb923c;--accent-soft:#3a2415;--green:#4ade80;--rail:#0a100d;--rail-ink:#eef3ee;--rail-muted:#9db3a5;--rail-line:#26362c}
+html[data-theme="light"]{--paper:#f1f3f1;--panel:#fbfcfb;--ink:#15211b;--muted:#4d5c53;--faint:#5f6f64;--line:#ccd4cd;--line-strong:#15211b;--accent:#b83a08;--accent-soft:#f6e3d7;--green:#166534;--rail:#15211b;--rail-ink:#eef3ee;--rail-muted:#a9bab0;--rail-line:#33463b}
+body,.rail,.arch,main{transition:background-color .35s ease,color .35s ease}
+.rail{isolation:isolate}
+.rail>canvas.rail-net{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.5;z-index:0;pointer-events:none}
+.rail>*:not(.rail-net){position:relative;z-index:1;flex-shrink:0}
+.theme-btn{background:none;border:1px solid var(--rail-line);color:var(--rail-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;min-height:32px;border-radius:999px}
+.theme-btn:hover{color:#fb923c;border-color:#fb923c}
+.fileline{align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line-strong);border-bottom:1px solid var(--line);margin-bottom:10px}
+.stat{padding:20px 18px 18px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:18px}
+.stat .num{font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .num em{font-style:normal;color:var(--accent)}
+.stat .cap{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-top:8px;line-height:1.55}
+.palette{position:fixed;inset:0;z-index:40;display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 18px;background:rgba(10,16,13,.55);backdrop-filter:blur(3px)}
+.palette.open{display:flex}
+.palette-box{width:min(560px,100%);background:var(--panel);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.palette-box input{width:100%;font:inherit;font-size:16px;padding:18px 20px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink)}
+.palette-box input:focus{outline:none}
+.palette-list{list-style:none;margin:0;padding:8px;max-height:46vh;overflow-y:auto}
+.palette-list button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font-weight:600;font-size:15px;color:var(--ink)}
+.palette-list button small{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400;color:var(--faint);font-size:12px}
+.palette-list button.sel{background:var(--accent-soft)}
+.palette-foot{padding:10px 20px;border-top:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--faint)}
+.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;border:1px solid var(--rail-line);border-bottom-width:2px;padding:1px 6px;border-radius:4px;color:var(--rail-muted)}
+html.js-reveal section,html.js-reveal .closing{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.js-reveal section.in,html.js-reveal .closing.in{opacity:1;transform:none}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat{border-bottom:1px solid var(--line)}.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}}
+@media(prefers-reduced-motion:reduce){html.js-reveal section,html.js-reveal .closing{opacity:1;transform:none;transition:none}body,.rail,main{transition:none}}
+@media print{html.js-reveal section,html.js-reveal .closing{opacity:1;transform:none}.palette,.rail-net,.theme-btn{display:none}}
+@media print{
+  .index,.filters,.rail-links button,.toast,.progress,.chips,.tool-search{display:none}
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;height:auto}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="layout">
+
+  <aside class="rail">
+    <canvas class="rail-net" id="railNet" aria-hidden="true"></canvas>
+    <div class="fileline"><span>Portfolio · <b>DD</b> / Ops — 01</span><button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">◐ Theme</button></div>
+    <h1>Darshan <span class="surname">Deore</span></h1>
+    <p class="role">Junior DevOps &amp; cloud support engineer, working in <em>AWS and Linux</em>.</p>
+    <p class="focusline"><span class="prompt">$</span> currently: <span id="focusWord">keeping Nginx sites up</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="intro">My working day is Linux servers on AWS — keeping web services up, watching CloudWatch, fixing small failures before they grow. Outside work I build the DevOps side properly: containers, pipelines, infrastructure as code.</p>
+
+    <div class="status"><span class="dot" aria-hidden="true"></span><span>Open to junior DevOps, cloud support &amp; SRE roles — rotational shifts and on-call are fine.</span></div>
+
+    <div class="live-strip" aria-label="Live local time in Pune">
+      <div class="ls-top"><span class="ls-label"><i aria-hidden="true"></i>Live · Pune, India</span><span class="ls-label" id="liveDate">—</span></div>
+      <div class="clock"><span id="puneClock">--:--:--</span> <small>IST</small></div>
+      <div class="live-meta"><span>Your time <b id="yourClock">--:--</b></span><span>On this page <b id="sessionTimer">00:00</b></span><span>Read <b id="readPct">0%</b></span></div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Based</dt><dd>Pune, India · IST (UTC+5:30)</dd></div>
+      <div><dt>Currently</dt><dd>Cloud Support Intern, Genie US Tech</dd></div>
+      <div><dt>Training</dt><dd>DevOps with AWS, IT Vedant</dd></div>
+      <div><dt>Available</dt><dd>Immediately · Pune / Mumbai / remote</dd></div>
+    </dl>
+
+    <nav class="rail-links" aria-label="Profiles">
+      <a href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener"><span>GitHub<small>darrshandeore143-gif — all code below</small></span><span class="arr">↗</span></a>
+      <a href="https://darrshandeore143-gif.github.io/darshan-portfolio/" target="_blank" rel="noopener"><span>Portfolio<small>Darshan Deore — DevOps</small></span><span class="arr">↗</span></a>
+    </nav>
+
+    <nav class="index" aria-label="On this page">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#work"><span>01</span>Selected work</a></li>
+        <li><a href="#toolkit"><span>02</span>Toolkit</a></li>
+        <li><a href="#experience"><span>03</span>Experience &amp; education</a></li>
+        <li><a href="#notes"><span>04</span>How I work</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><div class="num"><span data-count="6">0</span></div><div class="cap">Builds with<br>public code</div></div>
+      <div class="stat"><div class="num"><span data-count="7">0</span></div><div class="cap">AWS services<br>used at work</div></div>
+      <div class="stat"><div class="num"><span data-count="1">0</span><em>×</em></div><div class="cap">Serverless build<br>verified live</div></div>
+      <div class="stat"><div class="num"><span data-count="24">0</span><em>/7</em></div><div class="cap">Shift &amp; on-call<br>ready</div></div>
+    </div>
+    <section id="work">
+      <div class="sec-head">
+        <span class="no">01</span><h2>Selected work</h2>
+        <p class="note">Six builds, all with public code. The first one ran live on my own AWS account.</p>
+      </div>
+      <div class="filters" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All six</button>
+        <button type="button" data-filter="aws" aria-pressed="false">AWS</button>
+        <button type="button" data-filter="devops" aria-pressed="false">DevOps tooling</button>
+        <span class="filter-count" id="filterCount" role="status">Showing 6 of 6</span>
+      </div>
+
+      <article class="case" data-cat="aws">
+        <div class="case-top"><span class="case-no">CASE 01</span><span class="case-kind">AWS serverless · built &amp; verified live</span></div>
+        <h3>Real-time chat with no server to babysit</h3>
+        <figure class="arch" id="arch">
+          <button type="button" class="node" data-detail="The visitor opens the chat in a browser. A WebSocket keeps one persistent connection open, so messages arrive instantly — no refreshing, no polling.">Browser</button><span class="to">→</span>
+          <button type="button" class="node" data-detail="Amazon S3 hosts the front end as a static site. No web server to patch or keep alive, and it costs almost nothing to serve."><b>S3</b> static site</button><span class="to">→</span>
+          <button type="button" class="node" data-detail="API Gateway holds the WebSocket connections and routes each event — connect, disconnect, message — to the right Lambda function."><b>API Gateway</b> WebSocket</button><span class="to">→</span>
+          <button type="button" class="node" data-detail="Lambda functions run only when an event arrives: they register new connections, clean up dropped ones, and fan each message out to everyone online."><b>Lambda</b> handlers</button><span class="to">→</span>
+          <button type="button" class="node" data-detail="DynamoDB stores the live connection IDs, so Lambda always knows who is online and where to deliver the next message."><b>DynamoDB</b> connections</button>
+          <figcaption id="archCaption">Tap any part of the architecture to see what it does. Messages travel over a persistent WebSocket; DynamoDB tracks who is connected so Lambda can fan each message out.</figcaption>
+        </figure>
+        <div class="three">
+          <div><h4>The problem</h4><p>Live two-way messaging usually means a server running around the clock. I wanted to see if it could be done <strong>entirely with managed AWS services</strong>.</p></div>
+          <div><h4>What I built</h4><p>An S3-hosted front end talking to a WebSocket API, with Lambda handling connect, disconnect and message events, and DynamoDB storing connection IDs.</p></div>
+          <div><h4>The proof</h4><p>I tested it with <strong>two real clients exchanging messages live</strong>, then deleted every credit-consuming resource and verified nothing was left billing.</p></div>
+        </div>
+        <div class="case-foot">
+          <span class="stack"><b>Stack</b> — S3 · API Gateway · Lambda · DynamoDB · JavaScript</span>
+          <a class="textlink" href="https://darrshandeore143-gif.github.io/darshan-portfolio/" target="_blank" rel="noopener">See it on my project site ↗</a>
+        </div>
+      </article>
+
+      <div id="rows">
+        <a class="row" data-cat="devops" href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener">
+          <span class="n">02</span>
+          <span><h3><span class="kind">Infrastructure as code</span>Terraform AWS infrastructure</h3>
+          <p>AWS resources defined in Terraform instead of clicked together in the console — so the same setup can be rebuilt, reviewed and versioned like any other code.</p></span>
+          <span class="stack">Terraform<br>AWS · Git</span><span class="go">↗</span>
+        </a>
+        <a class="row" data-cat="devops" href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener">
+          <span class="n">03</span>
+          <span><h3><span class="kind">Containers</span>Docker &amp; Kubernetes deployment</h3>
+          <p>An application packaged into a Docker image and run on Kubernetes — pods, services and the basics of scaling, practised end to end rather than read about.</p></span>
+          <span class="stack">Docker<br>Kubernetes · Linux</span><span class="go">↗</span>
+        </a>
+        <a class="row" data-cat="devops" href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener">
+          <span class="n">04</span>
+          <span><h3><span class="kind">CI/CD</span>Jenkins pipeline, push to deploy</h3>
+          <p>A Jenkins pipeline that takes a Git push through build to a deployed result, removing the manual steps where releases usually go wrong.</p></span>
+          <span class="stack">Jenkins<br>Git · Docker</span><span class="go">↗</span>
+        </a>
+        <a class="row" data-cat="devops" href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener">
+          <span class="n">05</span>
+          <span><h3><span class="kind">Observability</span>Prometheus &amp; Grafana monitoring</h3>
+          <p>Metrics scraped by Prometheus and charted in Grafana. The same habit as CloudWatch at work: if you cannot see it, you cannot support it.</p></span>
+          <span class="stack">Prometheus<br>Grafana · CloudWatch</span><span class="go">↗</span>
+        </a>
+        <a class="row" data-cat="aws" href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener">
+          <span class="n">06</span>
+          <span><h3><span class="kind">Automation</span>Bash scripts for daily admin</h3>
+          <p>Small shell scripts for the repetitive Linux and AWS jobs — checks, cleanups and reports — the kind of automation that quietly saves a support team hours.</p></span>
+          <span class="stack">Bash<br>Linux · AWS CLI</span><span class="go">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <div class="sec-head">
+        <span class="no">02</span><h2>Toolkit</h2>
+        <p class="note">Labelled honestly: what I use at work, and what I am building with in training and projects.</p>
+      </div>
+      <div class="tool-search">
+        <label for="toolSearch">Search skills</label>
+        <input id="toolSearch" type="search" placeholder="Try “Docker”, “IAM”, “monitoring”…" autocomplete="off"/>
+        <span class="filter-count" id="toolCount" role="status">6 areas</span>
+      </div>
+      <p class="tool-none" id="toolNone">Nothing matches that yet — try a tool name like AWS, Linux or Jenkins.</p>
+
+      <div class="tool">
+        <h3>AWS core<span class="at-work">● Used at work</span></h3>
+        <div class="tools">EC2 · S3 · IAM · VPC<br>RDS · CloudFront · CloudWatch</div>
+        <p>Day-to-day support on EC2 instances inside VPCs, access handled through IAM, health watched in CloudWatch.</p>
+      </div>
+      <div class="tool">
+        <h3>Linux &amp; web serving<span class="at-work">● Used at work</span></h3>
+        <div class="tools">Linux administration<br>Nginx · Bash · Git</div>
+        <p>Keeping Nginx sites up, reading logs, fixing permissions and services — the bread and butter of my current role.</p>
+      </div>
+      <div class="tool">
+        <h3>Containers &amp; orchestration<span class="in-projects">● In projects</span></h3>
+        <div class="tools">Docker<br>Kubernetes</div>
+        <p>Images, containers, pods and services, practised through project deployments during DevOps training.</p>
+      </div>
+      <div class="tool">
+        <h3>Delivery &amp; infrastructure<span class="in-projects">● In projects</span></h3>
+        <div class="tools">Jenkins CI/CD<br>Terraform</div>
+        <p>Pipelines from Git push to deploy, and AWS infrastructure described in code instead of console clicks.</p>
+      </div>
+      <div class="tool">
+        <h3>Monitoring<span class="in-projects">● Work + projects</span></h3>
+        <div class="tools">CloudWatch<br>Prometheus · Grafana</div>
+        <p>CloudWatch alarms in production support; Prometheus and Grafana dashboards in my own builds.</p>
+      </div>
+      <div class="tool">
+        <h3>Serverless<span class="in-projects">● In projects</span></h3>
+        <div class="tools">Lambda · API Gateway<br>DynamoDB</div>
+        <p>Built and verified live in the WebSocket chat above — event-driven pieces wired together on AWS.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head">
+        <span class="no">03</span><h2>Experience &amp; education</h2>
+      </div>
+
+      <div class="job">
+        <div class="when">DEC 2025 —<br>PRESENT</div>
+        <div>
+          <h3>Cloud Support Engineer (Intern)</h3>
+          <p class="org">Genie US Tech</p>
+          <ul>
+            <li>Linux administration on AWS EC2 instances</li>
+            <li>VPC networking and Nginx web server support</li>
+            <li>Monitoring and alerting with Amazon CloudWatch</li>
+            <li>Everyday cloud troubleshooting for live services</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">IN TRAINING</div>
+        <div>
+          <h3>DevOps with AWS</h3>
+          <p class="org">IT Vedant, Pune — Career Xpress programme</p>
+          <ul>
+            <li>Docker, Jenkins, Kubernetes and CI/CD pipelines</li>
+            <li>Terraform infrastructure as code</li>
+            <li>Preparing for AWS Certified Cloud Practitioner (CLF-C02)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2021 — 2026</div>
+        <div>
+          <h3>B.E. Computer Engineering</h3>
+          <p class="org">MET BKC IOE, Nashik · CGPA 7.3</p>
+          <ul>
+            <li>Networks, operating systems, databases and programming fundamentals</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="sec-head">
+        <span class="no">04</span><h2>How I work</h2>
+        <p class="note">Four habits from support work that I would bring to any rota.</p>
+      </div>
+      <div class="notes">
+        <div class="note-item"><span class="n">i.</span><div>
+          <h3>Read the logs before touching anything</h3>
+          <p>Most incidents explain themselves if you look first. I check CloudWatch and service logs before restarting or changing a thing.</p>
+        </div></div>
+        <div class="note-item"><span class="n">ii.</span><div>
+          <h3>Least privilege, always</h3>
+          <p>IAM access should be exactly as wide as the job needs and no wider. It is a small discipline that prevents large accidents.</p>
+        </div></div>
+        <div class="note-item"><span class="n">iii.</span><div>
+          <h3>Clean up after yourself in the cloud</h3>
+          <p>Forgotten resources bill quietly. After my AWS chat build I tore everything down and verified it was gone — that is standard practice for me.</p>
+        </div></div>
+        <div class="note-item"><span class="n">iv.</span><div>
+          <h3>Write it down</h3>
+          <p>If I fix something once, the steps go into notes or a script, so the next person on shift — often future me — is not starting from zero.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <div class="closing">
+      <p class="big">Looking for a junior engineer who will <mark>read the logs before touching production?</mark></p>
+      <p>I am early in my career and I will not dress that up. What I can show you is real AWS support work, projects with public code, and a careful pair of hands. I can join immediately, and shift work does not scare me.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://github.com/darrshandeore143-gif" target="_blank" rel="noopener">GitHub — darrshandeore143-gif ↗</a>
+        <a class="btn line" href="https://darrshandeore143-gif.github.io/darshan-portfolio/" target="_blank" rel="noopener">Portfolio ↗</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© <span id="year">2026</span> Darshan Deore · Pune, India</span>
+      <span><a href="#work">Work</a> &nbsp;·&nbsp; <a href="#toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#experience">Experience</a></span>
+    </footer>
+  </main>
+</div>
+</div>
+
+<script>
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ----- live clocks: Pune (IST), visitor time, session timer ----- */
+var pageStart=Date.now();
+function pad(n){return (n<10?'0':'')+n;}
+function tickClocks(){
+  var now=new Date();
+  try{
+    document.getElementById('puneClock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    document.getElementById('liveDate').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);
+  }catch(e){
+    document.getElementById('puneClock').textContent=pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  }
+  document.getElementById('yourClock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+  var s=Math.floor((Date.now()-pageStart)/1000);
+  document.getElementById('sessionTimer').textContent=pad(Math.floor(s/60))+':'+pad(s%60);
+}
+tickClocks(); setInterval(tickClocks,1000);
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ----- rotating focus line (typing effect) ----- */
+(function(){
+  var phrases=['keeping Nginx sites up','watching CloudWatch alarms','supporting Linux on EC2','building CI/CD pipelines','learning Kubernetes properly','automating with Bash'];
+  var el=document.getElementById('focusWord'), i=0;
+  if(reduced){ setInterval(function(){ i=(i+1)%phrases.length; el.textContent=phrases[i]; },4000); return; }
+  var pos=phrases[0].length, deleting=false;
+  function step(){
+    var word=phrases[i];
+    if(!deleting){
+      pos++;
+      if(pos>=word.length){ pos=word.length; deleting=true; el.textContent=word; setTimeout(step,2200); return; }
+    }else{
+      pos--;
+      if(pos<=0){ pos=0; deleting=false; i=(i+1)%phrases.length; }
+    }
+    el.textContent=phrases[i].slice(0,pos);
+    setTimeout(step,deleting?32:62);
+  }
+  setTimeout(step,2200);
+})();
+
+/* ----- reading progress ----- */
+(function(){
+  var bar=document.getElementById('progress'), pct=document.getElementById('readPct'), ticking=false;
+  function update(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?Math.min(100,Math.round((h.scrollTop/max)*100)):100;
+    bar.style.width=p+'%'; pct.textContent=p+'%'; ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  update();
+})();
+
+/* ----- project filter with live count ----- */
+document.querySelectorAll('[data-filter]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    var f=b.dataset.filter, shown=0, total=0;
+    document.querySelectorAll('[data-cat]').forEach(function(p){
+      total++;
+      var show=(f==='all'||p.dataset.cat===f);
+      p.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    document.getElementById('filterCount').textContent='Showing '+shown+' of '+total;
+  });
+});
+
+/* ----- interactive architecture diagram ----- */
+(function(){
+  var nodes=Array.prototype.slice.call(document.querySelectorAll('#arch .node'));
+  var arrows=Array.prototype.slice.call(document.querySelectorAll('#arch .to'));
+  var caption=document.getElementById('archCaption');
+  var idx=-1, timer=null, touched=false;
+  function activate(n){
+    idx=n;
+    nodes.forEach(function(node,j){ node.classList.toggle('active',j===n); });
+    arrows.forEach(function(a,j){ a.classList.toggle('active',j===n-1||j===n); });
+    caption.textContent=nodes[n].dataset.detail;
+  }
+  nodes.forEach(function(node,j){
+    node.addEventListener('click',function(){
+      touched=true; if(timer)clearInterval(timer);
+      activate(j);
+    });
+  });
+  if(!reduced){
+    timer=setInterval(function(){
+      if(touched||document.hidden)return;
+      activate((idx+1)%nodes.length);
+    },2600);
+  }
+})();
+
+/* ----- live toolkit search ----- */
+(function(){
+  var input=document.getElementById('toolSearch');
+  var tools=Array.prototype.slice.call(document.querySelectorAll('.tool'));
+  var count=document.getElementById('toolCount'), none=document.getElementById('toolNone');
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase(), shown=0;
+    tools.forEach(function(t){
+      var hit=!q||t.textContent.toLowerCase().indexOf(q)>-1;
+      t.style.display=hit?'':'none';
+      if(hit)shown++;
+    });
+    count.textContent=shown+(shown===1?' area':' areas');
+    none.classList.toggle('show',shown===0);
+  });
+})();
+
+/* ----- theme toggle (session only, follows system by default) ----- */
+function currentTheme(){
+  var set=document.documentElement.getAttribute('data-theme');
+  if(set)return set;
+  return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+}
+function toggleTheme(){
+  var next=currentTheme()==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  document.documentElement.style.colorScheme=next;
+}
+document.getElementById('themeBtn').addEventListener('click',toggleTheme);
+
+/* ----- count-up stats ----- */
+(function(){
+  var nums=document.querySelectorAll('[data-count]');
+  function run(el){
+    var target=parseInt(el.dataset.count,10);
+    if(reduced){el.textContent=target;return;}
+    var start=null;
+    function frame(ts){
+      if(!start)start=ts;
+      var p=Math.min(1,(ts-start)/1100);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ run(e.target); io2.unobserve(e.target); } });
+    },{threshold:.4});
+    nums.forEach(function(n){io2.observe(n)});
+  }else{ nums.forEach(run); }
+})();
+
+/* ----- subtle live network in the rail ----- */
+(function(){
+  if(reduced)return;
+  var cv=document.getElementById('railNet'), ctx=cv.getContext('2d');
+  var W=0,H=0,pts=[],raf=null;
+  function resize(){
+    var r=cv.parentElement.getBoundingClientRect();
+    W=cv.width=Math.max(200,r.width); H=cv.height=Math.max(200,r.height);
+    var n=Math.min(42,Math.floor(W*H/26000));
+    pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,a,b,dx,dy,d;
+    for(i=0;i<pts.length;i++){
+      a=pts[i]; a.x+=a.vx; a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1;
+      if(a.y<0||a.y>H)a.vy*=-1;
+      ctx.beginPath(); ctx.arc(a.x,a.y,1.6,0,6.283);
+      ctx.fillStyle='rgba(251,146,60,.55)'; ctx.fill();
+      for(j=i+1;j<pts.length;j++){
+        b=pts[j]; dx=a.x-b.x; dy=a.y-b.y; d=dx*dx+dy*dy;
+        if(d<12100){
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle='rgba(169,186,176,'+(0.16*(1-d/12100))+')';
+          ctx.lineWidth=1; ctx.stroke();
+        }
+      }
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  resize(); draw();
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ if(raf)cancelAnimationFrame(raf); raf=null; }
+    else if(!raf){ draw(); }
+  });
+})();
+
+/* ----- scroll reveal ----- */
+if(!reduced&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js-reveal');
+  var rio=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('main section, .closing').forEach(function(s){rio.observe(s)});
+  setTimeout(function(){document.querySelectorAll('main section, .closing').forEach(function(s){s.classList.add('in')});},3500);
+}
+
+</script>
+</body>
+</html>
